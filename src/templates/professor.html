@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>{{ professor.name }}</h2>
+
+<p>{{ professor.department }}</p>
+
+<h3>Avaliações</h3>
+
+<ul>
+
+{% for review in reviews %}
+
+<li>
+
+Nota: {{ review.rating }}
+
+<br>
+
+{{ review.comment }}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+<h3>Nova avaliação</h3>
+
+<form method="post" action="/add_review/{{ professor.id }}">
+
+Nota:
+<input name="rating">
+
+<br>
+
+Comentário:
+<input name="comment">
+
+<br>
+
+<button type="submit">
+Enviar
+</button>
+
+</form>
+
+{% endblock %}

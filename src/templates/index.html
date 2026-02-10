@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Professores</h2>
+
+<ul>
+{% for professor in professors %}
+    <li>
+        <a href="/professor/{{ professor.id }}">
+            {{ professor.name }}
+        </a>
+    </li>
+{% endfor %}
+</ul>
+
+<h3>Adicionar Professor</h3>
+
+<form method="post" action="/add_professor">
+
+    Nome:
+    <input name="name">
+
+    Departamento:
+    <input name="department">
+
+    <button type="submit">
+        Criar
+    </button>
+
+</form>
+
+{% endblock %}
